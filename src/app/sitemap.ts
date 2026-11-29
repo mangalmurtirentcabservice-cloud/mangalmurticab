@@ -23,7 +23,6 @@ const publicRoutes: {
   { path: "/about/career", changeFrequency: "monthly", priority: 0.5 },
   { path: "/about/terms", changeFrequency: "yearly", priority: 0.4 },
   { path: "/about/safety", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/safety", changeFrequency: "monthly", priority: 0.6 },
   { path: "/hotels", changeFrequency: "monthly", priority: 0.55 },
 ];
 

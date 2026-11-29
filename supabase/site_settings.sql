@@ -14,7 +14,7 @@ create table if not exists public.site_settings (
 insert into public.site_settings (id, phone, email, whatsapp, instagram, address, address_line, city)
 values (
   'main',
-  '+91 95959 33899',
+  '+91 78753 81736',
   'mangalmurtirentcabservice@gmail.com',
   '917875381736',
   '#',
@@ -23,6 +23,7 @@ values (
   'Kolhapur, Maharashtra'
 )
 on conflict (id) do update set
+  phone = excluded.phone,
   email = excluded.email,
   whatsapp = excluded.whatsapp,
   address = excluded.address,

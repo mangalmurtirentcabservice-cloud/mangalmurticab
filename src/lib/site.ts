@@ -2,8 +2,8 @@ export const site = {
   name: "Mangalmurti Tours & Travels",
   /** Canonical site origin — set NEXT_PUBLIC_SITE_URL in production */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mangalmurticab.com").replace(/\/$/, ""),
-  phone: "+91 95959 33899",
-  phoneHref: "tel:+919595933899",
+  phone: "+91 78753 81736",
+  phoneHref: "tel:+917875381736",
   email: "mangalmurtirentcabservice@gmail.com",
   emailHref: "mailto:mangalmurtirentcabservice@gmail.com",
   instagram: "#",

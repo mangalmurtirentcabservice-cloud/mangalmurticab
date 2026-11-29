@@ -951,19 +951,34 @@ body {
   }
 }
 
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.15rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
 .nav-link:hover {
-  color: var(--color-navy);
-  background: color-mix(in srgb, var(--color-navy) 3%, #ffffff);
+  color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 8%, #ffffff);
+}
+
+.nav-link:hover::after,
+.nav-link-active::after {
+  transform: scaleX(1);
 }
 
 .nav-link-active,
 .nav-link-active:hover {
   color: var(--color-brand);
-  background: color-mix(in srgb, var(--color-brand) 6%, #ffffff);
-}
-
-.nav-link-active::after {
-  display: none;
+  background: color-mix(in srgb, var(--color-brand) 10%, #ffffff);
 }
 
 .btn-shine,

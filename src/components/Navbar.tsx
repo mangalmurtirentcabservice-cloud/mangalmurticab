@@ -138,8 +138,8 @@ export default function Navbar() {
                       className={clsx(
                         "block rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors",
                         pathname === link.href
-                          ? "bg-brand/[0.08] text-brand"
-                          : "text-navy/70 hover:bg-soft hover:text-navy"
+                          ? "bg-brand/10 text-brand"
+                          : "text-navy/70 hover:bg-brand/10 hover:text-brand"
                       )}
                     >
                       {t(link.labelKey)}
@@ -231,8 +231,8 @@ export default function Navbar() {
                 className={clsx(
                   "rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
                   pathname === "/"
-                    ? "bg-brand/[0.08] text-brand"
-                    : "text-navy/70 hover:bg-soft hover:text-navy"
+                    ? "bg-brand/10 text-brand"
+                    : "text-navy/70 hover:bg-brand/10 hover:text-brand"
                 )}
               >
                 {t("nav.home")}
@@ -247,8 +247,8 @@ export default function Navbar() {
                   "flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
                   !otherPagesEnabled && "cursor-not-allowed opacity-40",
                   otherPagesEnabled && aboutActive
-                    ? "bg-brand/[0.08] text-brand"
-                    : otherPagesEnabled && "text-navy/70 hover:bg-soft hover:text-navy"
+                    ? "bg-brand/10 text-brand"
+                    : otherPagesEnabled && "text-navy/70 hover:bg-brand/10 hover:text-brand"
                 )}
               >
                 {t("nav.about")}
@@ -264,8 +264,8 @@ export default function Navbar() {
                       className={clsx(
                         "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                         pathname === link.href
-                          ? "bg-brand/[0.08] text-brand"
-                          : "text-navy/65 hover:bg-soft hover:text-navy"
+                          ? "bg-brand/10 text-brand"
+                          : "text-navy/65 hover:bg-brand/10 hover:text-brand"
                       )}
                     >
                       {t(link.labelKey)}
@@ -294,8 +294,8 @@ export default function Navbar() {
                     className={clsx(
                       "rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
                       active
-                        ? "bg-brand/[0.08] text-brand"
-                        : "text-navy/70 hover:bg-soft hover:text-navy"
+                        ? "bg-brand/10 text-brand"
+                        : "text-navy/70 hover:bg-brand/10 hover:text-brand"
                     )}
                   >
                     {t(link.labelKey)}

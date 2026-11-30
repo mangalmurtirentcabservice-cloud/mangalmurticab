@@ -69,7 +69,7 @@ const sections: {
     title: "Service Area",
     icon: FileText,
     body: [
-      "Mangalmurti Tours & Travels operates from Kalamba, Kolhapur, Maharashtra, 416007 and serves Pune, Mumbai, and major destinations across India. For a place not listed on our website, please call us — we will arrange the ride.",
+      "Mangalmurti Tours & Travels operates from Kolhapur, Maharashtra, 416007 and serves Pune, Mumbai, and major destinations across India. For a place not listed on our website, please call us — we will arrange the ride.",
     ],
   },
 ];

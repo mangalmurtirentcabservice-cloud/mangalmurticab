@@ -37,7 +37,7 @@ export function getCareerSeedOpenings(): CareerOpening[] {
       requirements:
         "Strong phone and WhatsApp communication in Hindi / English / Marathi\nBasic comfort with Google Maps, spreadsheets, and chat tools\nAbility to take decisions quickly during peak hours\nPrior experience in fleet, logistics, travel desk, or cab ops is a plus\nReady for early mornings and late evenings on roster",
       benefits:
-        "Competitive salary + attendance and performance incentives\nHands-on exposure to full cab operations across Maharashtra\nClear growth to senior ops / fleet coordinator\nTeam meals on long shift days\nKalamba, Kolhapur office base with field coordination as needed",
+        "Competitive salary + attendance and performance incentives\nHands-on exposure to full cab operations across Maharashtra\nClear growth to senior ops / fleet coordinator\nTeam meals on long shift days\nKolhapur office base with field coordination as needed",
       experience: "1–3 years",
       salary: "₹22,000 – ₹32,000 / month",
       imageUrl: "/fleet/fortuner.jpg",

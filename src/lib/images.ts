@@ -55,9 +55,9 @@ export const travel = {
 } as const;
 
 export const images = {
-  logo: "/logo-mangalmurti.svg",
+  logo: "/logo-mangalmurti.png",
   /** Wordmark for the white navbar */
-  logoNav: "/logo-mangalmurti.svg",
+  logoNav: "/logo-mangalmurti.png",
   heroBg: "/hero-car-drive.jpg",
   heroVideo: "/hero-car-drive.mp4",
   film1: "/fleet/sedan.jpg",

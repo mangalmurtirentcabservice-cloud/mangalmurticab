@@ -42,7 +42,7 @@ export const en = {
   "footer.social.facebook": "Facebook",
   "footer.social.youtube": "YouTube",
 
-  "hero.badge": "Kalamba, Kolhapur",
+  "hero.badge": "Kolhapur",
   "hero.title1": "Mangalmurti",
   "hero.title2": "Tours & Travels",
   "hero.subtitle": "Car booking, local and outstation travel, airport pickup, and group tours.",
@@ -451,7 +451,7 @@ export const en = {
 
   "hubs.eyebrow": "Coverage",
   "hubs.title": "Cities we serve",
-  "hubs.desc": "Support is based in Kalamba, Kolhapur, 416007. Rides run across these hubs.",
+  "hubs.desc": "Support is based in Kolhapur, 416007. Rides run across these hubs.",
 
   "floats.callUs": "Call us",
   "floats.chatWhatsApp": "Chat on WhatsApp",

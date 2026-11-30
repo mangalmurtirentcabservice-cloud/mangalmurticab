@@ -43,7 +43,7 @@ export const mr: Record<MessageKey, string> = {
   "footer.social.facebook": "फेसबुक",
   "footer.social.youtube": "यूट्यूब",
 
-  "hero.badge": "कळंबा, कोल्हापूर",
+  "hero.badge": "कोल्हापूर",
   "hero.title1": "मंगलमूर्ती",
   "hero.title2": "टूर्स अँड ट्रॅव्हल्स",
   "hero.subtitle": "कार बुकिंग, लोकल आणि आउटस्टेशन, एअरपोर्ट पिकअप-ड्रॉप आणि ग्रुप टूर.",
@@ -450,7 +450,7 @@ export const mr: Record<MessageKey, string> = {
 
   "hubs.eyebrow": "कव्हरेज",
   "hubs.title": "आम्ही सेवा देणारी शहरे",
-  "hubs.desc": "सपोर्ट कळंबा, कोल्हापूर, 416007 येथे आहे. या हब शहरांमध्ये राइड्स चालतात.",
+  "hubs.desc": "सपोर्ट कोल्हापूर, 416007 येथे आहे. या हब शहरांमध्ये राइड्स चालतात.",
 
   "floats.callUs": "आम्हाला कॉल करा",
   "floats.chatWhatsApp": "WhatsApp वर चॅट करा",

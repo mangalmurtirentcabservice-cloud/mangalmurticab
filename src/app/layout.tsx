@@ -5,6 +5,7 @@ import "./globals.css";
 import AppProviders from "@/components/AppProviders";
 import Navbar from "@/components/Navbar";
 import SiteChrome from "@/components/SiteChrome";
+import { site } from "@/lib/site";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -36,11 +37,11 @@ export const metadata: Metadata = {
     template: "%s | Mangalmurti Tours & Travels",
   },
   description:
-    "Mangalmurti Tours & Travels, owned by Mr. Labhesh Patole. Innova, Fortuner, Urbania, Tempo Traveller, bus, and luxury cars. Daily Kolhapur to Pune and Kolhapur to Mumbai.",
+    "Mangalmurti Tours & Travels, Kolhapur. Call and WhatsApp +91 78753 81736. Innova, Fortuner, Urbania, Tempo Traveller, bus, and luxury cars. Daily Kolhapur to Pune and Kolhapur to Mumbai.",
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/favicon.svg",
-    apple: [{ url: "/apple-icon", sizes: "180x180" }],
+    icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/favicon.png",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
   manifest: "/manifest.webmanifest",
   alternates: {
@@ -60,6 +61,27 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${notoDevanagari.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-white font-sans text-navy">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              name: site.name,
+              url: site.url,
+              telephone: "+917875381736",
+              email: site.email,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Kolhapur",
+                addressLocality: "Kolhapur",
+                addressRegion: "Maharashtra",
+                postalCode: "416007",
+                addressCountry: "IN",
+              },
+            }),
+          }}
+        />
         <AppProviders>
           <Navbar />
           <main className="flex-1">

@@ -7,15 +7,15 @@ export const site = {
   email: "mangalmurtirentcabservice@gmail.com",
   emailHref: "mailto:mangalmurtirentcabservice@gmail.com",
   instagram: "#",
-  address: "Kalamba, Kolhapur, Maharashtra, 416007",
-  addressLine: "Kalamba, Kolhapur",
+  address: "Kolhapur, Maharashtra, 416007",
+  addressLine: "Kolhapur",
   city: "Kolhapur, Maharashtra",
   whatsapp: "917875381736",
   whatsappDisplay: "+91 78753 81736",
   whatsappHref:
     "https://wa.me/917875381736?text=Hi%20Mangalmurti%20Tours%20%26%20Travels%2C%20I%20need%20help%20with%20a%20ride.",
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Kalamba+Kolhapur+Maharashtra+416007",
+    "https://www.google.com/maps/search/?api=1&query=Kolhapur+Maharashtra+416007",
   mapEmbed:
     "https://www.openstreetmap.org/export/embed.html?bbox=74.19%2C16.63%2C74.25%2C16.69&layer=mapnik&marker=16.6612%2C74.2209",
   /** Hero background video — optional env override for external CDN */

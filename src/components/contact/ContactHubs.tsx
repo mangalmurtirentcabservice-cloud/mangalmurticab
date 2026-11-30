@@ -8,11 +8,10 @@ import { StaggerGroup, StaggerItem } from "../motion/Stagger";
 import { useT } from "@/lib/i18n";
 
 const hubs = [
-  { city: "Kalamba, Kolhapur", tag: "Office" },
+  { city: "Kolhapur", tag: "Office" },
   { city: "Mumbai", tag: "West" },
   { city: "Nashik", tag: "West" },
   { city: "Chatrapati Sambhajinagar", tag: "Marathwada" },
-  { city: "Kolhapur", tag: "South MH" },
   { city: "Satara", tag: "West" },
   { city: "Goa", tag: "Coast" },
   { city: "Nagpur", tag: "Vidarbha" },

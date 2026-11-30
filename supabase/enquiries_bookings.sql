@@ -67,6 +67,17 @@ begin
   end loop;
 end $$;
 
+alter table public.bookings drop constraint if exists bookings_passengers_check;
 alter table public.bookings
   add constraint bookings_passengers_check
   check (passengers >= 1 and passengers <= 150);
+
+-- Table grants. RLS still limits what anon can do; without these, Postgres
+-- returns "permission denied for table bookings".
+grant usage on schema public to anon, authenticated, service_role;
+
+grant insert on table public.enquiries to anon, authenticated;
+grant select, insert, update, delete on table public.enquiries to service_role;
+
+grant insert on table public.bookings to anon, authenticated;
+grant select, insert, update, delete on table public.bookings to service_role;

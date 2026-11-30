@@ -32,8 +32,8 @@ export default function Logo({
       <Image
         src={logoSrc}
         alt="Mangalmurti Tours & Travels"
-        width={520}
-        height={88}
+        width={1040}
+        height={294}
         priority={size === "nav"}
         unoptimized
         className={clsx("object-contain object-left", sizeClasses[size])}

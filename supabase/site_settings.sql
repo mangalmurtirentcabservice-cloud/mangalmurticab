@@ -18,8 +18,8 @@ values (
   'mangalmurtirentcabservice@gmail.com',
   '917875381736',
   '#',
-  'Kalamba, Kolhapur, Maharashtra, 416007',
-  'Kalamba, Kolhapur',
+  'Kolhapur, Maharashtra, 416007',
+  'Kolhapur',
   'Kolhapur, Maharashtra'
 )
 on conflict (id) do update set

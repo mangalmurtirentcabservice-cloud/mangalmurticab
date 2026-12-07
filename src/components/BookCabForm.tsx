@@ -57,7 +57,7 @@ export default function BookCabForm({
   variant?: "default" | "compact";
 } = {}) {
   const t = useT();
-  const { routes: fromApi, loaded } = usePopularRoutes();
+  const { routes: fromApi } = usePopularRoutes();
   const routes = useMemo(
     () => mergeRoutesWithDefaults(fromApi, defaultRoutes as Omit<PopularRoute, "id">[]),
     [fromApi]
@@ -88,23 +88,25 @@ export default function BookCabForm({
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
+  /** Every city we serve can be a pickup; customers may also type any other place. */
+  const pickupOptions = useMemo(
+    () => [...new Set([...fromCities, ...allToCities])].sort((a, b) => a.localeCompare(b)),
+    [fromCities, allToCities]
+  );
+
+  /** Drop suggestions: direct routes from the chosen pickup first, then the other cities. */
   const filteredToOptions = useMemo(() => {
-    const exactFrom = fromCities.find((c) => c.toLowerCase() === from.trim().toLowerCase());
-    if (exactFrom) return toByFrom.get(exactFrom) ?? allToCities;
-    return allToCities;
-  }, [from, fromCities, toByFrom, allToCities]);
+    const pickup = from.trim().toLowerCase();
+    const exactFrom = fromCities.find((c) => c.toLowerCase() === pickup);
+    const direct = exactFrom ? (toByFrom.get(exactFrom) ?? []) : [];
+    const rest = pickupOptions.filter((c) => !direct.includes(c));
+    return [...direct, ...rest].filter((c) => c.toLowerCase() !== pickup);
+  }, [from, fromCities, toByFrom, pickupOptions]);
 
   const tripLabel = t(TRIP_TAB_KEYS[tripTab]);
 
   function handleFromChange(value: string) {
     setFrom(value);
-    const exactFrom = fromCities.find((c) => c.toLowerCase() === value.trim().toLowerCase());
-    if (exactFrom && to.trim()) {
-      const allowed = toByFrom.get(exactFrom) ?? [];
-      if (!allowed.some((city) => city.toLowerCase() === to.trim().toLowerCase())) {
-        setTo("");
-      }
-    }
   }
 
   function buildPayload() {
@@ -132,12 +134,6 @@ export default function BookCabForm({
     }
     if (from.trim().length < 2) return t("bookForm.error.pickup");
     if (to.trim().length < 2) return t("bookForm.error.drop");
-    const pairOk = routes.some(
-      (route) =>
-        route.fromCity.toLowerCase() === from.trim().toLowerCase() &&
-        route.toCity.toLowerCase() === to.trim().toLowerCase()
-    );
-    if (!pairOk) return t("bookForm.error.route");
     if (!date) return t("bookForm.error.date");
     const passengerCount = Number(passengers);
     if (passengers && (!Number.isFinite(passengerCount) || passengerCount < 1 || passengerCount > 150)) {
@@ -149,6 +145,7 @@ export default function BookCabForm({
   async function persistBooking(payload: ReturnType<typeof buildPayload>) {
     const notes = cabBookingNotes(payload).slice(0, 500);
     const res = await fetch("/api/bookings", {
+      signal: AbortSignal.timeout(6000),
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -194,11 +191,14 @@ export default function BookCabForm({
     setSaving(true);
     try {
       await persistBooking(payload);
-      window.location.href = cabBookingWhatsAppHref(payload);
     } catch (err) {
-      setSaving(false);
-      setError(err instanceof Error ? err.message : "Could not save booking. Please try again.");
+      // Saving to the admin panel failed (e.g. database offline). The booking still
+      // reaches us through WhatsApp, so never block the customer here.
+      console.error("[booking] save failed, continuing to WhatsApp:", err);
+      setError(t("bookForm.saveFallback", { app: "WhatsApp" }));
     }
+    window.location.href = cabBookingWhatsAppHref(payload);
+    setSaving(false);
   }
 
   async function handleEmail(e: FormEvent) {
@@ -213,11 +213,14 @@ export default function BookCabForm({
     setSaving(true);
     try {
       await persistBooking(payload);
-      window.location.href = cabBookingMailtoHref(payload);
     } catch (err) {
-      setSaving(false);
-      setError(err instanceof Error ? err.message : "Could not save booking. Please try again.");
+      // Saving to the admin panel failed (e.g. database offline). The booking still
+      // reaches us through Email, so never block the customer here.
+      console.error("[booking] save failed, continuing to Email:", err);
+      setError(t("bookForm.saveFallback", { app: "Email" }));
     }
+    window.location.href = cabBookingMailtoHref(payload);
+    setSaving(false);
   }
 
   const defaultFrom = fromCities[0] ?? "Pune";
@@ -275,9 +278,8 @@ export default function BookCabForm({
             <CityCombobox
               value={from}
               onChange={handleFromChange}
-              options={fromCities}
+              options={pickupOptions}
               placeholder={`e.g. ${defaultFrom}`}
-              disabled={!loaded && fromApi.length === 0}
             />
           </FormField>
 
@@ -287,7 +289,6 @@ export default function BookCabForm({
               onChange={setTo}
               options={filteredToOptions}
               placeholder={`e.g. ${defaultTo}`}
-              disabled={!loaded && fromApi.length === 0}
             />
           </FormField>
 

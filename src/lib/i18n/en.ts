@@ -189,6 +189,10 @@ export const en = {
   "bookForm.error.pickup": "Enter pickup location.",
   "bookForm.error.drop": "Enter drop location.",
   "bookForm.error.route": "Choose a pickup and drop from the route list.",
+  "city.other": "Other place – type your own",
+  "city.useTyped": "Use “{place}”",
+  "city.typeHere": "Type your city or place",
+  "bookForm.saveFallback": "Opening {app} – please send the message to confirm your booking.",
   "bookForm.error.date": "Pick a travel date.",
   "bookForm.error.passengers": "Passengers must be between 1 and 150.",
 

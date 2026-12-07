@@ -184,6 +184,10 @@ export const mr: Record<MessageKey, string> = {
   "bookForm.error.pickup": "पिकअप स्थळ लिहा.",
   "bookForm.error.drop": "ड्रॉप स्थळ लिहा.",
   "bookForm.error.route": "यादीतून पिकअप आणि ड्रॉप निवडा.",
+  "city.other": "दुसरे ठिकाण – स्वतः लिहा",
+  "city.useTyped": "“{place}” निवडा",
+  "city.typeHere": "तुमचे शहर किंवा ठिकाण लिहा",
+  "bookForm.saveFallback": "{app} उघडत आहे – बुकिंग कन्फर्म करण्यासाठी मेसेज पाठवा.",
   "bookForm.error.date": "प्रवासाची तारीख निवडा.",
   "bookForm.error.passengers": "प्रवासी 1 ते 150 दरम्यान असावेत.",
 

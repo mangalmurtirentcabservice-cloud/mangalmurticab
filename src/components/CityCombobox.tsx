@@ -8,8 +8,14 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
-import { ChevronDown, MapPin } from "lucide-react";
+import { ChevronDown, MapPin, PencilLine } from "lucide-react";
 import clsx from "clsx";
+import { useT } from "@/lib/i18n";
+
+type MenuItem =
+  | { kind: "city"; city: string }
+  | { kind: "typed"; city: string }
+  | { kind: "other" };
 
 export default function CityCombobox({
   value,
@@ -30,8 +36,12 @@ export default function CityCombobox({
   className?: string;
   inputClassName?: string;
 }) {
+  const t = useT();
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [customMode, setCustomMode] = useState(false);
+  const customModeRef = useRef(false);
   const listRef = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(0);
@@ -46,6 +56,16 @@ export default function CityCombobox({
     );
     return [...starts, ...contains];
   }, [options, value]);
+
+  /** Route cities, then "Use <typed text>" for an unlisted place, then "Other place". */
+  const items = useMemo<MenuItem[]>(() => {
+    const typed = value.trim();
+    const list: MenuItem[] = filtered.map((city) => ({ kind: "city", city }));
+    const exact = options.some((city) => city.toLowerCase() === typed.toLowerCase());
+    if (typed.length >= 2 && !exact) list.unshift({ kind: "typed", city: typed });
+    if (!typed) list.push({ kind: "other" });
+    return list;
+  }, [filtered, options, value]);
 
   useEffect(() => {
     if (!open) return;
@@ -78,11 +98,23 @@ export default function CityCombobox({
     setOpen(false);
   }
 
+  function choose(item: MenuItem) {
+    if (item.kind === "other") {
+      onChange("");
+      customModeRef.current = true;
+      setCustomMode(true);
+      setOpen(false);
+      inputRef.current?.focus();
+      return;
+    }
+    pick(item.city);
+  }
+
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setOpen(true);
-      setHighlight((i) => Math.min(i + 1, Math.max(filtered.length - 1, 0)));
+      setHighlight((i) => Math.min(i + 1, Math.max(items.length - 1, 0)));
       return;
     }
     if (e.key === "ArrowUp") {
@@ -91,9 +123,9 @@ export default function CityCombobox({
       setHighlight((i) => Math.max(i - 1, 0));
       return;
     }
-    if (e.key === "Enter" && open && filtered[highlight]) {
+    if (e.key === "Enter" && open && items[highlight]) {
       e.preventDefault();
-      pick(filtered[highlight]);
+      choose(items[highlight]);
       return;
     }
     if (e.key === "Escape") {
@@ -115,6 +147,7 @@ export default function CityCombobox({
     >
       <div className="city-combobox-control">
         <input
+          ref={inputRef}
           type="text"
           role="combobox"
           aria-expanded={open}
@@ -123,13 +156,19 @@ export default function CityCombobox({
           autoComplete="off"
           value={value}
           disabled={disabled}
-          placeholder={placeholder}
+          placeholder={customMode ? t("city.typeHere") : placeholder}
           onChange={(e) => {
             onChange(e.target.value);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            if (!customModeRef.current) setOpen(true);
+          }}
           onClick={() => setOpen(true)}
+          onBlur={() => {
+            customModeRef.current = false;
+            setCustomMode(false);
+          }}
           onKeyDown={onKeyDown}
           className={clsx(
             isForm ? "book-cab-input city-combobox-input" : "city-combobox-input-inline",
@@ -149,41 +188,49 @@ export default function CityCombobox({
         </button>
       </div>
 
-      {open && filtered.length > 0 ? (
+      {open && items.length > 0 ? (
         <ul
           ref={listRef}
           id={listId}
           role="listbox"
           className="city-combobox-menu"
         >
-          {filtered.map((city, index) => {
-            const active = city.toLowerCase() === value.trim().toLowerCase();
+          {items.map((item, index) => {
             const focused = index === highlight;
+            const active =
+              item.kind === "city" && item.city.toLowerCase() === value.trim().toLowerCase();
+            const label =
+              item.kind === "other"
+                ? t("city.other")
+                : item.kind === "typed"
+                  ? t("city.useTyped", { place: item.city })
+                  : item.city;
+            const Icon = item.kind === "city" ? MapPin : PencilLine;
             return (
-              <li key={city} role="option" aria-selected={active} data-index={index}>
+              <li
+                key={item.kind === "other" ? "__other" : `${item.kind}:${item.city}`}
+                role="option"
+                aria-selected={active}
+                data-index={index}
+              >
                 <button
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseEnter={() => setHighlight(index)}
-                  onClick={() => pick(city)}
+                  onClick={() => choose(item)}
                   className={clsx(
                     "city-combobox-option",
-                    (active || focused) && "city-combobox-option-active"
+                    (active || focused) && "city-combobox-option-active",
+                    item.kind !== "city" && "font-semibold text-brand"
                   )}
                 >
-                  <MapPin className="city-combobox-option-icon" strokeWidth={2.2} />
-                  <span>{city}</span>
+                  <Icon className="city-combobox-option-icon" strokeWidth={2.2} />
+                  <span>{label}</span>
                 </button>
               </li>
             );
           })}
         </ul>
-      ) : null}
-
-      {open && filtered.length === 0 && value.trim() ? (
-        <div className="city-combobox-menu city-combobox-empty" role="status">
-          No matching city — you can still type a custom place.
-        </div>
       ) : null}
     </div>
   );
